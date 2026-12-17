@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://leogeney.github.io/sitemap.xml
+Sitemap: https://leogeney.github.io/melocomo/sitemap.xml
