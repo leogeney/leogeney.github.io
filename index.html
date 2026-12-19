@@ -191,7 +191,7 @@ dd{font:300 clamp(46px,5.4vw,84px)/.95 Lectura,Georgia,serif;letter-spacing:-.03
  .redes .pl{padding-right:8px;gap:9px;font-size:clamp(16px,4.7vw,19px)}
 }
 </style>
-<section id="contacto" data-bg="#ffd21f" data-forma="chat" style="height:100svh"><div class="pin">
+<section id="contacto" data-bg="#1c1f4f" data-ink="#ffffff" data-forma="birrete" style="height:100svh"><div class="pin">
  <h2 class="oculto">Hablemos</h2>
  <canvas id="pueblo" aria-hidden="true"></canvas>
  <p id="hablemos-txt" aria-hidden="true">Hablemos</p>
@@ -292,10 +292,11 @@ function mide(){W=innerWidth;HH=innerHeight;ancho=W>=900&&W>=HH;dpr=Math.min(dev
  secs.forEach((s,i)=>s.style.setProperty('--mh',i<secs.length-1?pins[i].scrollHeight+HH*.38+'px':'0px'));
  const banda=ancho?0:214,s=ancho?Math.min(HH*.79/fh,W*.62/fw):Math.min((HH-banda)*.74/fh,W*1.75/fw);
  lo=secs.map((x,i)=>{if(i==0)return[0,HH/2-banda-fh*s/2+HH*.035,s,PASO*s];
-  if(i==secs.length-1)return[W*3,0,Math.min(W*.09,HH*.05),0];
+  if(i==secs.length-1)return null;
   let k=(ancho?Math.min(HH*.29,W*.145):Math.min(W*.27,HH*.135))*({gota:.92,codigo:ancho?.8:1,pesa:.6}[x.dataset.forma]||1),txt=pins[i].querySelector('.txt');
   let y=ancho?0:-HH/2+62+k*1.5;if(!ancho){const alto=pins[i].clientHeight-34-txt.offsetHeight;k=Math.min(k,Math.max(34,(alto-66)/2.9));y=-HH/2+Math.min((alto+54)/2,HH*.36)}
   return[ancho?W*.25*(txt.classList.contains('der')?-1:1):0,y,k,0]});
+ lo[secs.length-1]=lo[secs.length-2].slice();
  if(N)for(let i=1;i<secs.length;i++)lo[i][3]=F[i].tam*lo[i][2]}
 
 function cara(){const c=document.createElement('canvas');c.width=fw;c.height=fh;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(foto,0,0);const d=x.getImageData(0,0,fw,fh).data,p=[],u=[],co=[];
@@ -315,7 +316,7 @@ function arranca(){
  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};
  const P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,VS));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(P);if(!gl.getProgramParameter(P,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(P));gl.useProgram(P);
  for(const k of['R','mx','f0','f1','dpr','T','ent','quieto','x0','x1','g','M','B','Bt','tx','paso'])U[k]=gl.getUniformLocation(P,k);
- const f=cara();F=secs.map((s,i)=>i==0?f:arma(formas[s.dataset.forma]()));
+ const f=cara();F=secs.map((s,i)=>i==0?f:arma(formas[s.dataset.forma]()));F[F.length-1]=F[F.length-2];
  const at=(n,k,d)=>{const b=gl.createBuffer(),l=gl.getAttribLocation(P,n);gl.bindBuffer(gl.ARRAY_BUFFER,b);if(d)gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,k,gl.FLOAT,false,0,0);buf[n]=b};
  for(const n of['p0','p1','c0','c1'])at(n,3,new Float32Array(N*3));at('uv',2,f.u);at('rn',4,Float32Array.from({length:N*4},Math.random));
  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,foto);
@@ -349,7 +350,7 @@ function cuadro(ms){requestAnimationFrame(cuadro);const dt=Math.min(.05,(ms-ante
  cur+=(m-cur)*(quieto?1:1-Math.exp(-dt*9));if(Math.abs(m-cur)<.0005)cur=m;
  const i=Math.min(secs.length-2,Math.floor(cur)),e=cur-i;
  {const j=Math.min(secs.length-2,Math.floor(m)),c=((m-j)*100).toFixed(2);fondo.style.background=`linear-gradient(to top,${secs[j+1].dataset.bg} ${c}%,${secs[j].dataset.bg} ${c}%)`}
- pins.forEach((p,q)=>{const d=m-q,o=d<0?ss(-.45,-.04,d):1-ss(.04,.38,d);p.style.opacity=o;p.style.setProperty('--w',(quieto?88:60+28*o)+'%')});
+ pins.forEach((p,q)=>{const d=m-q,o=d<0?ss(-.45,-.04,d):1-ss(.04,.38,d);p.style.opacity=q==pins.length-1?1:o;p.style.setProperty('--w',(quieto?88:60+28*o)+'%')});
  const tin=inks[Math.floor(m+.04)];const sn=Math.floor(m+.04);if(sn!=activo){activo=sn;nav.style.setProperty('--t',tin);nav.style.setProperty('--b',secs[sn].dataset.bg);
   let cual=null;for(let z=0;z<=sn;z++){const a=secs[z].id&&menu.find(q=>q.hash=='#'+secs[z].id);if(a)cual=a}
   menu.forEach(a=>{a.classList.toggle('es',a==cual);a==cual?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
@@ -362,7 +363,7 @@ function cuadro(ms){requestAnimationFrame(cuadro);const dt=Math.min(.05,(ms-ante
  const gira=q=>q==0?[mou.yaw*.1,mou.pit*.05]:[mou.yaw*.5+(quieto?.3:.1+Math.sin(T*.6+q)*.38)*(secs[q].dataset.forma=='codigo'?.7:1),mou.pit*.3];
  const[a,b]=gira(i),[c,d]=gira(i+1),bt=T-bur.t;
  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
- gl.uniform2f(U.R,W,HH);gl.uniform1f(U.mx,e);gl.uniform1f(U.f0,i==0?1:0);gl.uniform1f(U.f1,0);gl.uniform1f(U.dpr,dpr);gl.uniform1f(U.quieto,quieto?1:0);
+ gl.uniform2f(U.R,W,HH);gl.uniform1f(U.mx,i==secs.length-2?0:e);gl.uniform1f(U.f0,i==0?1:0);gl.uniform1f(U.f1,0);gl.uniform1f(U.dpr,dpr);gl.uniform1f(U.quieto,quieto?1:0);
  gl.uniform1f(U.ent,quieto?1:cl((ms-t0)/1900));gl.uniform4f(U.x0,...lo[i]);gl.uniform4f(U.x1,...lo[i+1]);gl.uniform4f(U.g,a,b,c,d);
  gl.uniform3f(U.M,0,0,0);gl.uniform3f(U.B,0,0,0);gl.uniform1f(U.Bt,0);
  gl.uniform2f(U.paso,PASO/fw,PASO/fh);gl.drawArrays(gl.POINTS,0,N)}
