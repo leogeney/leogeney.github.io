@@ -173,10 +173,14 @@ dd{font:300 clamp(46px,5.4vw,84px)/.95 Lectura,Georgia,serif;letter-spacing:-.03
 <style>
 .acc{display:flex;gap:10px}
 .redes{display:grid;grid-template-columns:1fr 1fr}
-#pueblo{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;display:block;background:linear-gradient(#26285e,#7b4d8c 45%,#f2956f 62%,#2b2f5c 63%,#141838)}
-#hablemos-txt{position:absolute;z-index:1;left:0;right:0;top:12svh;margin:0;text-align:center;font:900 clamp(56px,13vw,190px)/1 Anybody,Impact,sans-serif;color:#fff4ea;text-shadow:0 6px 0 #d97f8c;pointer-events:none;transition:opacity .8s}
-#pueblo.listo+#hablemos-txt{opacity:0}
-@media(max-aspect-ratio:1/1),(max-width:899px){#pueblo{height:calc(100% - 215px)}}
+#pueblo{position:fixed;inset:0;width:100%;height:100%;z-index:1;display:block;background:#1c1f4f;visibility:hidden;
+ -webkit-mask-image:radial-gradient(circle at 50% 56%,#000 calc(var(--r,0%) - 14%),transparent var(--r,0%));mask-image:radial-gradient(circle at 50% 56%,#000 calc(var(--r,0%) - 14%),transparent var(--r,0%));
+ transform:scale(var(--z,1.15));transform-origin:50% 56%}
+#hablemos-txt{position:fixed;z-index:3;left:0;right:0;top:calc(13svh + 10px);margin:0;text-align:center;white-space:nowrap;pointer-events:none;visibility:hidden;
+ font:900 clamp(60px,12.5vw,200px)/1 Anybody,Impact,sans-serif;letter-spacing:-.01em;color:#fff;
+ text-shadow:0 0 18px rgba(255,255,255,.55),0 0 54px rgba(255,255,255,.35),0 10px 34px rgba(16,20,60,.45),0 2px 2px rgba(16,20,60,.25)}
+#hablemos-txt span{display:inline-block;opacity:0;will-change:transform,opacity,filter}
+@media(max-aspect-ratio:1/1),(max-width:899px){#pueblo{height:calc(100% - 215px)}#hablemos-txt{top:calc(11svh + 8px);font-size:clamp(52px,17vw,120px)}}
 #contacto .banda{z-index:2}
 
 #aviso{position:absolute;z-index:3;left:50%;bottom:24svh;transform:translateX(-50%);padding:13px 22px;border-radius:99px;background:#ffe27a;color:#17130a;font-size:18px;line-height:1;white-space:nowrap;box-shadow:0 0 0 1.2px #17130a}#aviso[hidden]{display:none}.redes .pl{--c:#ffe27a;--f:#151316}
@@ -194,7 +198,7 @@ dd{font:300 clamp(46px,5.4vw,84px)/.95 Lectura,Georgia,serif;letter-spacing:-.03
 <section id="contacto" data-bg="#1c1f4f" data-ink="#ffffff" data-forma="birrete" style="height:100svh"><div class="pin">
  <h2 class="oculto">Hablemos</h2>
  <canvas id="pueblo" aria-hidden="true"></canvas>
- <p id="hablemos-txt" aria-hidden="true">Hablemos</p>
+ <p id="hablemos-txt" aria-hidden="true"><span>H</span><span>a</span><span>b</span><span>l</span><span>e</span><span>m</span><span>o</span><span>s</span></p>
  <div class="banda">
   <div class="acc redes"><a class="pl" href="https://wa.me/573123244168" aria-label="WhatsApp +57 312 324 4168"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a><a class="pl" id="correo" href="mailto:leo26josegeney@gmail.com" title="leo26josegeney@gmail.com" aria-label="Correo leo26josegeney@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 6h17v12.500h-17zM4 6.800l8 6.400 8-6.400"/></svg><span>Correo</span></a><a class="pl" href="https://www.linkedin.com/in/leogeney/"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span></a><a class="pl" href="https://www.instagram.com/leogeney/" aria-label="Instagram @leogeney"><i class="fa-brands fa-instagram" aria-hidden="true"></i><span>Instagram</span></a><a class="pl" href="https://github.com/leogeney"><i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span></a><a class="pl cv" href="hoja-de-vida.pdf" download="Hoja de vida Leonardo Geney.pdf" aria-label="Descargar hoja de vida en PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.8 12 15.3l4.5-4.5M5 19.5h14"/></svg><span>Hoja de vida</span></a></div>
   <p id="aviso" role="status" hidden></p>
@@ -381,8 +385,16 @@ $('#cerrar').onclick=cierra;addEventListener('keydown',e=>{if(e.key=='Escape')ci
 /* correo: abre la app y además copia la dirección, por si no hay app de correo */
 /* ---------- Ciudadela 3D: se carga sola cuando la persona se acerca al final ---------- */
 {const cv=$('#pueblo'),sec=$('#contacto');let pedido=false;
+ /* paso elegante: la escena se abre como un iris suave y "Hablemos" aparece letra por letra */
+ const txt=$('#hablemos-txt'),letras=[...txt.children],lento=matchMedia('(prefers-reduced-motion: reduce)').matches;let pend=false;
+ const sm=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
+ const paso=()=>{pend=false;const r=sec.getBoundingClientRect(),p=Math.min(1,Math.max(0,1-r.top/innerHeight));
+  const a=sm(p/.85),vis=p>0.001;cv.style.visibility=txt.style.visibility=vis?'visible':'hidden';$('#lienzo').style.opacity=1-a;
+  cv.style.setProperty('--r',(lento?(p>0?150:0):a*150)+'%');cv.style.setProperty('--z',lento?1:(1.15-.15*sm(p)));
+  letras.forEach((l,k)=>{const q=lento?(p>.3?1:0):sm((p-.32-k*.045)/.3);l.style.opacity=q;l.style.transform=`translateY(${(1-q)*.45}em) scale(${.92+.08*q})`;l.style.filter=q<1?`blur(${(1-q)*14}px)`:'none'})};
+ const pide=()=>{if(!pend){pend=true;requestAnimationFrame(paso)}};addEventListener('scroll',pide,{passive:true});addEventListener('resize',pide);paso();
  new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting||pedido)return;pedido=true;o.disconnect();
-  import('./pueblo3d.js').then(m=>{try{window.__pueblo=m.default(cv,sec)}catch(err){console.warn(err)}}).catch(err=>console.warn(err))},{rootMargin:'900px 0px'}).observe(sec)}
+  import('./pueblo3d.js').then(m=>{try{window.__pueblo=m.default(cv,sec,{sinTexto:true})}catch(err){console.warn(err)}}).catch(err=>console.warn(err))},{rootMargin:'900px 0px'}).observe(sec)}
 $('#correo').addEventListener('click',()=>{const c='leo26josegeney@gmail.com',v=$('#aviso'),di=x=>{v.textContent=x;v.hidden=false;clearTimeout(v.t);v.t=setTimeout(()=>v.hidden=true,5000)};(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(()=>di('Copiado: '+c),()=>di(c))});
 addEventListener('pointermove',e=>{mou.x=e.clientX-W/2;mou.y=e.clientY-HH/2;mou.ty=mou.x/W*2;mou.tp=mou.y/HH*2;if(e.pointerType=='mouse')mou.s=Math.min(1,mou.s+.09)},{passive:true});
 addEventListener('click',e=>{if(e.target.closest('a,button,#sala')||!e.clientX)return;bur.x=e.clientX-W/2;bur.y=e.clientY-HH/2;bur.t=performance.now()/1000});
