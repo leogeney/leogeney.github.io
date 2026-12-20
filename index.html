@@ -77,11 +77,11 @@ section{height:138svh;height:max(138svh,var(--mh,0px))}
  .banda{position:absolute;inset:auto 0 0;height:215px;background:#151316;color:#fff;padding:12px max(5vw,18px) 18px;display:flex;flex-direction:column;justify-content:center;gap:10px;font-size:19px;line-height:1.32}
  .banda .lado{position:static;max-width:560px;text-align:left;font-size:19px}.banda .lado.d{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:16px}
  
- nav{font-size:clamp(13px,3.75vw,16px);font-stretch:74%}nav a{padding:0 clamp(8px,2.7vw,16px)}
+ nav{font-size:clamp(13px,3.75vw,16px);font-stretch:74%}nav a{padding:0 clamp(6px,2.1vw,16px)}
  .geney{font-size:min(10.5svh,17vw)}
 }
 </style>
-<nav aria-label="Secciones"><span id="marca"></span><a href="#proyectos">Proyectos</a><a href="#conocimientos">Conocimientos</a><a href="#investigacion">Estudios</a><a href="#contacto">Contacto</a></nav>
+<nav aria-label="Secciones"><span id="marca"></span><a href="#proyectos">Proyectos</a><a href="#conocimientos">Conocimientos</a><a href="#investigacion">Estudios</a><a href="#cursos">Cursos</a><a href="#contacto">Contacto</a></nav>
 <div id="fondo"></div>
 <div id="atras" aria-hidden="true">Leonardo</div>
 <canvas id="gotas" aria-hidden="true"></canvas>
@@ -137,6 +137,7 @@ dd{font:300 clamp(46px,5.4vw,84px)/.95 Lectura,Georgia,serif;letter-spacing:-.03
 .sk li{padding:11px 0;border-top:1px solid color-mix(in srgb,currentColor 45%,transparent);font-size:clamp(18px,1.5vw,22px);display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:12px;line-height:1.35}
 .sk b{font-weight:400;font-style:italic}.sk.una b{font-style:normal;font-size:1.16em}.sk.una span{font-style:italic}.largo2 h2{--h:clamp(38px,5.2vw,86px)}
 .sk.una li{grid-template-columns:minmax(0,1fr);gap:1px}
+.etq{display:table;margin:2px 0 8px;padding:6px 12px 5px;border-radius:99px;background:#17130a;color:#23b5f5;font:700 13px/1 Anybody,sans-serif;font-stretch:96%;letter-spacing:.06em;text-transform:uppercase;font-style:normal}
 @media(max-height:780px) and (max-aspect-ratio:1/1){.pin{padding-bottom:20px}.txt p,.sk li{font-size:17.5px;line-height:1.28}.sk li{display:block;padding:6px 0}.sk:not(.una) b::after{content:': '}.sk.una b{display:block}dl{margin-top:12px}dt{font-size:15.5px}.largo2 h2{--h:34px}}
 </style>
 <section data-bg="#ff7a45" data-forma="pesa"><div class="pin"><div class="txt">
@@ -163,9 +164,19 @@ dd{font:300 clamp(46px,5.4vw,84px)/.95 Lectura,Georgia,serif;letter-spacing:-.03
  <h2>Estudios</h2>
  <ul class="sk una">
   <li><b>Ingeniería de Sistemas, próximo a graduarme</b><span>Universidad Francisco de Paula Santander Seccional Ocaña</span></li>
-  <li><b>Artículo sobre EMCAGUA APC, primer autor</b><span>Publicado en INCISCOS V 2026, Quito</span></li>
-  <li><b>Desarrollo web con enfoque estratégico</b><span>Experiencia internacional COIL con la PUCE Ibarra, Ecuador. 20&nbsp;horas, 2025</span></li>
+  <li><b>Técnico en Monitoreo Ambiental</b><span>SENA, Centro de Formación para el Desarrollo Rural y Minero. 2022</span></li>
+  <li class="pub"><b><em class="etq">Publicación</em>Artículo sobre EMCAGUA APC, primer autor</b><span>Publicado en INCISCOS V 2026, Quito</span></li>
+ </ul>
+</div></div></section>
+
+<section id="cursos" data-bg="#ff9ecf" data-forma="medalla"><div class="pin"><div class="txt der largo2">
+ <h2>Cursos</h2>
+ <ul class="sk una">
+  <li><b>Introducción a Cisco Packet Tracer</b><span>Cisco Networking Academy, en la UFPSO. 2026</span></li>
   <li><b>Inglés para networking y entrevistas</b><span>Santander Open Academy, con Penn ELP. 8&nbsp;horas, 2026</span></li>
+  <li><b>Desarrollo web con enfoque estratégico</b><span>Experiencia internacional COIL con la PUCE Ibarra, Ecuador. 20&nbsp;horas, 2025</span></li>
+  <li><b>English Does Work, nivel 1</b><span>SENA. 48&nbsp;horas, 2025</span></li>
+  <li><b>Gestión de proyectos y metodología Agile</b><span>Santander Open Academy. 8&nbsp;horas, 2025</span></li>
  </ul>
 </div></div></section>
 
@@ -245,6 +256,12 @@ avion(){const B=H('fbf8f0'),G=H('ddd6c6'),K=H('17130a'),A=H('1442c4');
  const N=[1.7,0,0],T=[-1.3,0,0],L=[-1.3,.12,-1.25],R=[-1.3,.12,1.25],Q=[-1.3,-.5,-.06],Q2=[-1.3,-.5,.06];
  const rastro=[];for(let k=0;k<8;k++){const s=k/7,x=-1.7-s*2.1,z=Math.sin(s*Math.PI*1.2)*.5;rastro.push(esfera([x,-.05,z],.06,K))}
  return tuerce([tri(N,L,T,B),tri(N,T,R,B),tri(N,T,Q,G),tri(N,Q2,T,G),tubo([1.7,0,0],[-1.3,0,0],.02,A),...rastro],1.05,.38)},
+medalla(){const O=H('ffc531'),D=H('d98a0b'),A=H('1b3dff'),Ao=H('1230b8'),Bl=H('fbf8f0'),R=.92,h=.2,P=2*R+h;
+ const est=(rr,u)=>rr>.8||rr<.3+.24*Math.pow(Math.abs(Math.cos(u*TAU*2.5)),4);
+ const pf=t=>{let s=t*P;if(s<R)return[Math.max(.001,s),h/2];s-=R;if(s<h)return[R,h/2-s];s-=h;return[Math.max(.001,R-s),-h/2]};
+ const disco=tuerce([rev(pf,TAU*R*(R+h),(v,u)=>{const s=v*P;if(s>R&&s<R+h)return D;const rr=(s<R?s:P-s)/R;return est(rr,u)?D:O})],Math.PI/2,0,[0,-.5,0]);
+ const cinta=(x,rz)=>tuerce(losa(.44,1.5,.04,(x)=>Math.abs(x)<.12?Bl:A,Ao),0,rz,[x,.78,-.12]);
+ return[...disco,...cinta(-.3,.32),...cinta(.3,-.32),esfera([0,.44,0],.1,D)]},
 birrete(){const K=H('1d1830'),Y=H('ffd21f');
  return tuerce([...tuerce(losa(2,2,.12,()=>K,H('4a3f78'),.03),-Math.PI/2).map(p=>({a:p.a,f:(u,v)=>{const q=p.f(u,v);if(!q)return q;const g=k=>[(k[0]-k[2])*.7071,k[1],(k[0]+k[2])*.7071];const o=g(q[0]);o[1]+=.45;return[o,g(q[1]),q[2]]}})),
  rev(t=>[.78+.06*t,.38-.75*t],3.6,H('352c5c')),esfera([0,.54,0],.09,Y),tubo([0,.55,0],[1.1,.55,.32],.03,Y),tubo([1.1,.55,.32],[1.14,-.25,.36],.03,Y),rev(t=>[.05+.1*t,-.25-.42*t],.5,Y)].map((p,i,A)=>i==A.length-1?{a:p.a,f:(u,v)=>{const q=p.f(u,v);q[0][0]+=1.14;q[0][2]+=.36;return q}}:p),.42,-.08)}
@@ -291,7 +308,7 @@ function mide(){W=innerWidth;HH=innerHeight;ancho=W>=900&&W>=HH;dpr=Math.min(dev
  const banda=ancho?0:214,s=ancho?Math.min(HH*.79/fh,W*.62/fw):Math.min((HH-banda)*.74/fh,W*1.75/fw);
  lo=secs.map((x,i)=>{if(i==0)return[0,HH/2-banda-fh*s/2+HH*.035,s,PASO*s];
   if(i==secs.length-1)return ancho?[W*.2,HH*.02,Math.min(HH*.13,W*.085),0]:[W*.05,-HH*.03,Math.min(W*.22,HH*.11),0];
-  let k=(ancho?Math.min(HH*.29,W*.145):Math.min(W*.27,HH*.135))*({gota:.92,codigo:ancho?.8:1,pesa:.6,avion:.62}[x.dataset.forma]||1),txt=pins[i].querySelector('.txt');
+  let k=(ancho?Math.min(HH*.29,W*.145):Math.min(W*.27,HH*.135))*({gota:.92,codigo:ancho?.8:1,pesa:.6,avion:.62,medalla:.82}[x.dataset.forma]||1),txt=pins[i].querySelector('.txt');
   let y=ancho?0:-HH/2+62+k*1.5;if(!ancho){const alto=pins[i].clientHeight-34-txt.offsetHeight;k=Math.min(k,Math.max(34,(alto-66)/2.9));y=-HH/2+Math.min((alto+54)/2,HH*.36)}
   return[ancho?W*.25*(txt.classList.contains('der')?-1:1):0,y,k,0]});
  if(N)for(let i=1;i<secs.length;i++)lo[i][3]=F[i].tam*lo[i][2]}
