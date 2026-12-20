@@ -410,7 +410,7 @@ $('#cerrar').onclick=cierra;addEventListener('keydown',e=>{if(e.key=='Escape')ci
  let listoN=false;const armaNubes=()=>{pintaNube(nI,11,true);pintaNube(nD,29,true);nD.style.transform='scaleX(-1)';pintaNube(nB,47,false);listoN=true};
  const paso=()=>{pend=false;const r=sec.getBoundingClientRect(),p=Math.min(1,Math.max(0,1-r.top/innerHeight));
   const sube=sm(p/.42),abre=sm((p-.5)/.38),vis=p>0.001;
-  if(lento){cv.style.visibility=txt.style.visibility=p>.3?'visible':'hidden';caja.style.visibility='hidden';cv.style.setProperty('--z',1);letras.forEach(l=>{l.style.opacity=1;l.style.transform='none';l.style.filter='none'});return}
+  /* va al ritmo del scroll (lo controla la persona), así que funciona también con 'reducir movimiento' */
   if(vis&&!listoN)armaNubes();
   caja.style.visibility=vis&&abre<1?'visible':'hidden';
   cv.style.visibility=sube>.97?'visible':'hidden';txt.style.visibility=abre>0?'visible':'hidden';
